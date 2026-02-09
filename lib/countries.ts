@@ -116,13 +116,20 @@ export function searchCountries(
 ): CountryOption[] {
   const q = query.toLowerCase().trim();
   if (!q) return [];
-  return countries
-    .filter(
-      (c) =>
-        c.name.toLowerCase().startsWith(q) ||
-        c.iso.toLowerCase().startsWith(q)
-    )
-    .slice(0, 8);
+  const matches = countries.filter(
+    (c) =>
+      c.name.toLowerCase().includes(q) ||
+      c.iso.toLowerCase().includes(q)
+  );
+  // Sort prefix matches first, then alphabetically within each group
+  matches.sort((a, b) => {
+    const aPrefix = a.name.toLowerCase().startsWith(q) || a.iso.toLowerCase().startsWith(q);
+    const bPrefix = b.name.toLowerCase().startsWith(q) || b.iso.toLowerCase().startsWith(q);
+    if (aPrefix && !bPrefix) return -1;
+    if (!aPrefix && bPrefix) return 1;
+    return a.name.localeCompare(b.name);
+  });
+  return matches.slice(0, 8);
 }
 
 /**

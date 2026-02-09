@@ -211,6 +211,8 @@ export function GlobeClient() {
       globe.controls().autoRotate = false;
       globe.pointOfView({ lat, lng, altitude: 1.8 }, 1000);
       setSelectedCountry(isoCode);
+      setSelectedDisplayName(null);
+      setSelectedTerritoryIso(null);
       setIsPanelOpen(true);
     },
     []
@@ -282,7 +284,7 @@ export function GlobeClient() {
         width={dimensions.width}
         height={dimensions.height}
         backgroundColor="rgba(0,0,0,0)"
-        globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+        globeImageUrl="/textures/earth-blue-marble.jpg"
         polygonsData={geoJson?.features || []}
         polygonCapColor={getPolygonCapColor}
         polygonSideColor={getPolygonSideColor}
@@ -319,14 +321,14 @@ export function GlobeClient() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
             </svg>
-            <p className="text-sm text-white/30">Loading map data...</p>
+            <p className="text-sm text-white/50">Loading map data...</p>
           </div>
         )}
 
         {/* Discoverability hint */}
         {geoStatus === "ready" && (
           <p
-            className="pt-3 text-center text-sm text-white/30 transition-opacity duration-700"
+            className="pt-3 text-center text-sm text-white/50 transition-opacity duration-700"
             style={{ opacity: showHint ? 1 : 0 }}
           >
             Click any country for emergency numbers
