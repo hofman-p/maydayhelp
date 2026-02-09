@@ -13,15 +13,15 @@ import {
 const sources: { name: string; url?: string }[] = [
   {
     name: 'World Population Review',
-    url: 'https://worldpopulationreview.com/country-rankings/emergency-phone-numbers-by-country',
+    url: 'https://worldpopulationreview.com/country-rankings/911-by-country',
   },
   {
     name: 'Wikipedia - Emergency Telephone Numbers',
     url: 'https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers',
   },
   {
-    name: 'ITU Operational Bulletin',
-    url: 'https://www.itu.int/pub/T-SP-OB',
+    name: 'ITU-T E.129 — Important Numbers',
+    url: 'https://www.itu.int/net/itu-t/inrdb/e129_important_numbers.aspx',
   },
   {
     name: 'U.S. Department of State',

@@ -14,9 +14,9 @@ This document tracks the sources used to compile and verify the emergency phone 
 
 | # | Source | URL |
 |---|--------|-----|
-| 1 | World Population Review — Emergency Phone Numbers by Country | https://worldpopulationreview.com/country-rankings/emergency-phone-numbers-by-country |
+| 1 | World Population Review — 911 by Country | https://worldpopulationreview.com/country-rankings/911-by-country |
 | 2 | Wikipedia — List of emergency telephone numbers | https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers |
-| 3 | ITU Operational Bulletin — National numbering plans | https://www.itu.int/pub/T-SP-OB |
+| 3 | ITU-T E.129 — Important Numbers | https://www.itu.int/net/itu-t/inrdb/e129_important_numbers.aspx |
 | 4 | U.S. Department of State — Country information pages | https://travel.state.gov/content/travel/en/international-travel.html |
 | 5 | Local government / embassy websites | (per-country; see notes below) |
 
