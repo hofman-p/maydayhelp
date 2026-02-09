@@ -12,20 +12,19 @@ const GlobeClient = dynamic(
 
 const subscribe = () => () => {};
 
-function useWebGL() {
+function useWebGL(): boolean | null {
   return useSyncExternalStore(
     subscribe,
     () => isWebGLSupported(),
-    () => false
+    () => null
   );
 }
 
 export function GlobeScene() {
   const hasWebGL = useWebGL();
 
-  if (!hasWebGL) {
-    return <FallbackView />;
-  }
+  if (hasWebGL === null) return null;
+  if (hasWebGL === false) return <FallbackView />;
 
   return <GlobeClient />;
 }
