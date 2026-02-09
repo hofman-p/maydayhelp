@@ -137,6 +137,7 @@ export function GlobeClient() {
   const handlePolygonClick = useCallback(
     (polygon: object) => {
       if (isDraggingRef.current) return;
+      setHoveredCountry(null);
       const feature = polygon as GeoJSON.Feature;
       if (!feature.properties) return;
       const iso = getIsoCode(feature.properties as Record<string, unknown>);
@@ -220,6 +221,7 @@ export function GlobeClient() {
     setSelectedCountry(null);
     setSelectedDisplayName(null);
     setSelectedTerritoryIso(null);
+    setHoveredCountry(null);
   }, []);
 
   const selectedData = useMemo(() => {
