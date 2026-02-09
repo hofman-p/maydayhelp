@@ -14,10 +14,10 @@
   },
   "DZ": {
     "country": "Algeria",
-    "police": "1548",
+    "police": "17",
     "fire": "14",
     "medical": "14",
-    "notes": "Police also reachable at 17; Gendarmerie at 1055"
+    "notes": "Tourist police: 1548; Gendarmerie: 1055; 14 for fire and ambulance"
   },
   "AD": {
     "country": "Andorra",
@@ -74,7 +74,8 @@
     "country": "Bahamas",
     "police": "919",
     "fire": "919",
-    "medical": "919"
+    "medical": "919",
+    "notes": "911 also works for all emergencies"
   },
   "BH": {
     "country": "Bahrain",
@@ -359,7 +360,7 @@
   "ET": {
     "country": "Ethiopia",
     "police": "991",
-    "fire": "939",
+    "fire": "902",
     "medical": "907"
   },
   "FJ": {
@@ -383,7 +384,7 @@
   },
   "GA": {
     "country": "Gabon",
-    "police": "1730",
+    "police": "177",
     "fire": "18",
     "medical": "1300"
   },
@@ -428,8 +429,8 @@
   "GT": {
     "country": "Guatemala",
     "police": "110",
-    "fire": "122",
-    "medical": "128"
+    "fire": "123",
+    "medical": "120"
   },
   "GN": {
     "country": "Guinea",
@@ -622,8 +623,8 @@
   "LY": {
     "country": "Libya",
     "police": "1515",
-    "fire": "193",
-    "medical": "190",
+    "fire": "1517",
+    "medical": "1516",
     "notes": "Emergency services may have limited coverage due to ongoing instability"
   },
   "LI": {
@@ -716,10 +717,9 @@
   },
   "MD": {
     "country": "Moldova",
-    "police": "902",
-    "fire": "901",
-    "medical": "903",
-    "notes": "112 also works as a universal emergency number"
+    "police": "112",
+    "fire": "112",
+    "medical": "112"
   },
   "MC": {
     "country": "Monaco",
@@ -763,9 +763,8 @@
   "NA": {
     "country": "Namibia",
     "police": "10111",
-    "fire": "2032209",
-    "medical": "211111",
-    "notes": "Emergency numbers vary by city; these are for Windhoek"
+    "fire": "998",
+    "medical": "10177"
   },
   "NR": {
     "country": "Nauru",
@@ -825,9 +824,9 @@
   },
   "OM": {
     "country": "Oman",
-    "police": "9999",
-    "fire": "9999",
-    "medical": "9999"
+    "police": "999",
+    "fire": "999",
+    "medical": "999"
   },
   "PK": {
     "country": "Pakistan",
@@ -1132,10 +1131,9 @@
   },
   "TM": {
     "country": "Turkmenistan",
-    "police": "02",
-    "fire": "01",
-    "medical": "03",
-    "notes": "From mobile phones, use 102 (police), 101 (fire), 103 (ambulance)"
+    "police": "102",
+    "fire": "101",
+    "medical": "103"
   },
   "TV": {
     "country": "Tuvalu",
@@ -1262,5 +1260,12 @@
     "fire": "193",
     "medical": "194",
     "notes": "112 also works as a universal emergency number"
+  },
+  "NC": {
+    "country": "New Caledonia",
+    "police": "17",
+    "fire": "18",
+    "medical": "15",
+    "notes": "French territory; 112 also works"
   }
 }
