@@ -4,7 +4,7 @@ import { useState, useMemo, useCallback } from "react";
 import type { EmergencyNumbers, CountryOption } from "@/lib/types";
 import { SearchBar } from "./search-bar";
 import { LocateButton } from "./locate-button";
-import { EmergencyPanel } from "./emergency-panel";
+import { EmergencyDialog } from "./emergency-dialog";
 import { Footer } from "./footer";
 import emergencyData from "@/data/emergency-numbers.json";
 
@@ -65,8 +65,8 @@ export function FallbackView() {
         </div>
       </div>
 
-      {/* Emergency Panel */}
-      <EmergencyPanel
+      {/* Emergency Dialog */}
+      <EmergencyDialog
         data={selectedCountry ? data[selectedCountry] ?? null : null}
         isoCode={selectedCountry}
         isOpen={isPanelOpen}

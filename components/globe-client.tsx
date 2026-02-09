@@ -6,7 +6,7 @@ import type { EmergencyNumbers } from "@/lib/types";
 import { getIsoCode, buildCountryList, getFeatureCentroid, explodeMultiPolygons } from "@/lib/countries";
 import { SearchBar } from "./search-bar";
 import { LocateButton } from "./locate-button";
-import { EmergencyPanel } from "./emergency-panel";
+import { EmergencyDialog } from "./emergency-dialog";
 import { Footer } from "./footer";
 import emergencyData from "@/data/emergency-numbers.json";
 
@@ -236,8 +236,8 @@ export function GlobeClient() {
         </div>
       </div>
 
-      {/* Emergency Panel */}
-      <EmergencyPanel
+      {/* Emergency Dialog */}
+      <EmergencyDialog
         data={selectedData}
         isoCode={selectedTerritoryIso ?? selectedCountry}
         countryName={selectedDisplayName}
