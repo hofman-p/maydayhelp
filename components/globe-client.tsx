@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import * as THREE from "three";
 import Globe, { type GlobeMethods } from "react-globe.gl";
 import type { EmergencyNumbers } from "@/lib/types";
 import { getIsoCode, buildCountryList, getFeatureCentroid, explodeMultiPolygons } from "@/lib/countries";
@@ -69,12 +70,10 @@ export function GlobeClient() {
     globe.controls().autoRotateSpeed = 0.4;
     globe.controls().enableZoom = true;
 
-    // Remove directional light — night texture looks better with uniform ambient
-    const currentLights = globe.lights();
-    const ambientOnly = currentLights.filter((l) => l.type === "AmbientLight");
-    if (ambientOnly.length > 0) {
-      globe.lights(ambientOnly);
-    }
+    // 2-light rig: ambient fill + hemisphere gradient (no directional to avoid hotspot)
+    const ambient = new THREE.AmbientLight(0xffffff, 1.0);
+    const hemisphere = new THREE.HemisphereLight(0xc8d8ff, 0x8b7355, 0.6);
+    globe.lights([ambient, hemisphere]);
 
     // Initial camera position
     globe.pointOfView({ lat: 20, lng: 0, altitude: 2.5 });
@@ -171,9 +170,9 @@ export function GlobeClient() {
       const iso = getIsoCode(feature.properties as Record<string, unknown>);
       const polyId = territoryIso ?? iso;
       const selectedId = selectedTerritoryIso ?? selectedCountry;
-      if (polyId && polyId === selectedId) return "rgba(255, 107, 53, 0.5)";
-      if (polyId && polyId === hoveredCountry) return "rgba(255, 107, 53, 0.25)";
-      return "rgba(255, 255, 255, 0.05)";
+      if (polyId && polyId === selectedId) return "rgba(255, 107, 53, 0.6)";
+      if (polyId && polyId === hoveredCountry) return "rgba(255, 107, 53, 0.35)";
+      return "rgba(200, 200, 255, 0.08)";
     },
     [selectedCountry, selectedTerritoryIso, hoveredCountry]
   );
@@ -186,14 +185,14 @@ export function GlobeClient() {
       const iso = getIsoCode(feature.properties as Record<string, unknown>);
       const polyId = territoryIso ?? iso;
       const selectedId = selectedTerritoryIso ?? selectedCountry;
-      if (polyId && polyId === selectedId) return "rgba(255, 107, 53, 0.3)";
-      return "rgba(255, 255, 255, 0.03)";
+      if (polyId && polyId === selectedId) return "rgba(255, 107, 53, 0.4)";
+      return "rgba(255, 255, 255, 0.06)";
     },
     [selectedCountry, selectedTerritoryIso]
   );
 
   const getPolygonStrokeColor = useCallback(() => {
-    return "rgba(255, 255, 255, 0.08)";
+    return "rgba(255, 255, 255, 0.15)";
   }, []);
 
   const handleLocated = useCallback(
@@ -248,7 +247,7 @@ export function GlobeClient() {
         width={dimensions.width}
         height={dimensions.height}
         backgroundColor="rgba(0,0,0,0)"
-        globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+        globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
         polygonsData={geoJson?.features || []}
         polygonCapColor={getPolygonCapColor}
         polygonSideColor={getPolygonSideColor}
