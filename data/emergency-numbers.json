@@ -14,10 +14,10 @@
   },
   "DZ": {
     "country": "Algeria",
-    "police": "17",
+    "police": "1548",
     "fire": "14",
     "medical": "14",
-    "notes": "Tourist police: 1548; Gendarmerie: 1055; 14 for fire and ambulance"
+    "notes": "General emergency police: 17; Gendarmerie: 1055; 14 for fire and ambulance"
   },
   "AD": {
     "country": "Andorra",
@@ -191,7 +191,8 @@
     "country": "Cameroon",
     "police": "117",
     "fire": "118",
-    "medical": "112"
+    "medical": "119",
+    "notes": "SAMU ambulance: 119; 112 also works"
   },
   "CA": {
     "country": "Canada",
@@ -299,7 +300,7 @@
     "country": "Djibouti",
     "police": "17",
     "fire": "18",
-    "medical": "15"
+    "medical": "19"
   },
   "DM": {
     "country": "Dominica",
@@ -436,7 +437,7 @@
     "country": "Guinea",
     "police": "117",
     "fire": "118",
-    "medical": "115"
+    "medical": "18"
   },
   "GW": {
     "country": "Guinea-Bissau",
@@ -670,7 +671,8 @@
     "country": "Maldives",
     "police": "119",
     "fire": "118",
-    "medical": "102"
+    "medical": "102",
+    "notes": "911 also works as a unified emergency number"
   },
   "ML": {
     "country": "Mali",
@@ -1086,10 +1088,10 @@
   },
   "TH": {
     "country": "Thailand",
-    "police": "191",
+    "police": "1155",
     "fire": "199",
     "medical": "1669",
-    "notes": "Tourist police: 1155"
+    "notes": "General emergency police: 191; Medical emergency: 1669"
   },
   "TL": {
     "country": "Timor-Leste",
