@@ -134,8 +134,24 @@ export function explodeMultiPolygons(
         const centroid = getFeatureCentroid(child);
         const regions = featuresContaining([centroid.lng, centroid.lat]);
         const region = regions[0] ?? null;
-        child.properties!._displayName =
-          region?.properties.nameEn ?? (f.properties?.NAME as string) ?? null;
+        const parentIso = getIsoCode(
+          f.properties as Record<string, unknown>
+        );
+        const territoryIso = region?.properties.iso1A2 ?? null;
+        // country-coder splits countries into sub-pieces. For France:
+        //   - "Metropolitan France" (FX) is level "subterritory" (just the mainland)
+        //   - "French Guiana" (GF) is level "territory" (real overseas territory)
+        // We only use country-coder's name for level "territory" so that
+        // mainland polygons show the parent name (e.g. "France", "Russia")
+        // while genuine overseas territories keep their own name.
+        const isDistinctTerritory =
+          territoryIso &&
+          parentIso &&
+          territoryIso !== parentIso &&
+          region?.properties.level === "territory";
+        child.properties!._displayName = isDistinctTerritory
+          ? (region?.properties.nameEn ?? (f.properties?.NAME as string) ?? null)
+          : ((f.properties?.NAME as string) ?? region?.properties.nameEn ?? null);
         child.properties!._territoryIso =
           region?.properties.iso1A2 ?? null;
         features.push(child);
