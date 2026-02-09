@@ -71,8 +71,8 @@ export function GlobeClient() {
     globe.controls().enableZoom = true;
 
     // 2-light rig: ambient fill + hemisphere gradient (no directional to avoid hotspot)
-    const ambient = new THREE.AmbientLight(0xffffff, 1.0);
-    const hemisphere = new THREE.HemisphereLight(0xc8d8ff, 0x8b7355, 0.6);
+    const ambient = new THREE.AmbientLight(0xffffff, 1.4);
+    const hemisphere = new THREE.HemisphereLight(0xdce8ff, 0x8b7355, 0.9);
     globe.lights([ambient, hemisphere]);
 
     // Initial camera position
