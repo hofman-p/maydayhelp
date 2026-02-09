@@ -39,6 +39,18 @@ export function buildCountryList(
     });
   }
 
+  // Add distinct territories (e.g. French Guiana) as separate search entries
+  for (const feature of geojson.features) {
+    if (!feature.properties?._isDistinctTerritory) continue;
+    const territoryIso = feature.properties._territoryIso as string | undefined;
+    if (!territoryIso || seen.has(territoryIso)) continue;
+    seen.add(territoryIso);
+    list.push({
+      iso: territoryIso,
+      name: (feature.properties._displayName || territoryIso) as string,
+    });
+  }
+
   return list.sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -149,6 +161,7 @@ export function explodeMultiPolygons(
           parentIso &&
           territoryIso !== parentIso &&
           region?.properties.level === "territory";
+        child.properties!._isDistinctTerritory = !!isDistinctTerritory;
         child.properties!._displayName = isDistinctTerritory
           ? (region?.properties.nameEn ?? (f.properties?.NAME as string) ?? null)
           : ((f.properties?.NAME as string) ?? region?.properties.nameEn ?? null);

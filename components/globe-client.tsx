@@ -89,10 +89,19 @@ export function GlobeClient() {
     (isoCode: string, displayName?: string, territoryIso?: string, clickedFeature?: GeoJSON.Feature) => {
       if (!geoJson || !globeRef.current) return;
 
-      const feature = clickedFeature ?? geoJson.features.find((f) => {
-        if (!f.properties) return false;
-        return getIsoCode(f.properties as Record<string, unknown>) === isoCode;
-      });
+      const feature = clickedFeature ?? (
+        geoJson.features.find((f) => {
+          if (!f.properties) return false;
+          return getIsoCode(f.properties as Record<string, unknown>) === isoCode
+            && !f.properties._isDistinctTerritory;
+        }) ?? geoJson.features.find((f) => {
+          if (!f.properties) return false;
+          return getIsoCode(f.properties as Record<string, unknown>) === isoCode;
+        }) ?? geoJson.features.find((f) => {
+          if (!f.properties) return false;
+          return f.properties._territoryIso === isoCode;
+        })
+      );
 
       if (feature) {
         const centroid = getFeatureCentroid(feature);
@@ -104,9 +113,19 @@ export function GlobeClient() {
         );
       }
 
-      setSelectedCountry(isoCode);
-      setSelectedDisplayName(displayName ?? null);
-      setSelectedTerritoryIso(territoryIso ?? null);
+      // When matched by territory ISO (e.g. search selected "French Guiana" → "GF"),
+      // resolve the parent ISO for emergency data lookup
+      const resolvedTerritoryIso = territoryIso
+        ?? (feature?.properties?._isDistinctTerritory ? isoCode : null);
+      const resolvedCountry = resolvedTerritoryIso && !territoryIso && feature
+        ? getIsoCode(feature.properties as Record<string, unknown>) ?? isoCode
+        : isoCode;
+      const resolvedDisplayName = displayName
+        ?? (feature?.properties?._displayName as string | undefined) ?? null;
+
+      setSelectedCountry(resolvedCountry);
+      setSelectedDisplayName(resolvedDisplayName);
+      setSelectedTerritoryIso(resolvedTerritoryIso ?? null);
       setIsPanelOpen(true);
       setShowHint(false);
     },

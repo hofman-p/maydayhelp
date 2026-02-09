@@ -16,6 +16,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
   const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const updateSearch = useCallback(
     (value: string) => {
@@ -89,8 +90,8 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (
-        inputRef.current &&
-        !inputRef.current.parentElement?.contains(e.target as Node)
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
       ) {
         setIsOpen(false);
       }
@@ -103,7 +104,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
     activeIndex >= 0 ? `search-option-${activeIndex}` : undefined;
 
   return (
-    <div className="relative w-full max-w-md">
+    <div ref={containerRef} className="relative w-full max-w-md">
       <div className="relative">
         {/* Search icon */}
         <svg
