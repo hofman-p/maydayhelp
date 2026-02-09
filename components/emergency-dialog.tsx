@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import type { EmergencyData } from "@/lib/types";
 import { EmergencyNumber } from "./emergency-number";
 import {
@@ -25,6 +26,16 @@ export function EmergencyDialog({
   isOpen,
   onClose,
 }: EmergencyDialogProps) {
+  const [linksInteractable, setLinksInteractable] = useState(true);
+
+  useEffect(() => {
+    if (isOpen) {
+      setLinksInteractable(false);
+      const timer = setTimeout(() => setLinksInteractable(true), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
   if (!data || !isoCode) return null;
 
   return (
@@ -38,7 +49,10 @@ export function EmergencyDialog({
           <DialogDescription>Emergency Contact Numbers</DialogDescription>
         </DialogHeader>
 
-        <div className="mt-4 flex flex-col gap-3">
+        <div
+          className="mt-4 flex flex-col gap-3"
+          style={linksInteractable ? undefined : { pointerEvents: "none" }}
+        >
           <EmergencyNumber service="police" number={data.police} />
           <EmergencyNumber service="fire" number={data.fire} />
           <EmergencyNumber service="medical" number={data.medical} />

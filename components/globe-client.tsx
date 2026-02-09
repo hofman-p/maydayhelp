@@ -16,6 +16,9 @@ const ACCENT_COLOR = "#ff6b35";
 
 export function GlobeClient() {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
+  const isDraggingRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const isTouchDeviceRef = useRef(false);
   const [geoJson, setGeoJson] = useState<GeoJSON.FeatureCollection | null>(null);
   const [geoStatus, setGeoStatus] = useState<"loading" | "ready" | "error">("loading");
   const [showHint, setShowHint] = useState(true);
@@ -133,6 +136,7 @@ export function GlobeClient() {
 
   const handlePolygonClick = useCallback(
     (polygon: object) => {
+      if (isDraggingRef.current) return;
       const feature = polygon as GeoJSON.Feature;
       if (!feature.properties) return;
       const iso = getIsoCode(feature.properties as Record<string, unknown>);
@@ -149,6 +153,10 @@ export function GlobeClient() {
 
   const handlePolygonHover = useCallback(
     (polygon: object | null) => {
+      if (isDraggingRef.current) {
+        setHoveredCountry(null);
+        return;
+      }
       if (!polygon) {
         setHoveredCountry(null);
         return;
@@ -222,6 +230,7 @@ export function GlobeClient() {
 
   const getPolygonLabel = useCallback(
     (polygon: object) => {
+      if (isTouchDeviceRef.current) return "";
       const feature = polygon as GeoJSON.Feature;
       if (!feature.properties) return "";
       const iso = getIsoCode(feature.properties as Record<string, unknown>);
@@ -240,7 +249,31 @@ export function GlobeClient() {
   if (geoStatus === "error") return <FallbackView />;
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden bg-[#050505]">
+    <div
+      className="relative h-dvh w-full overflow-hidden bg-[#050505]"
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+        isDraggingRef.current = false;
+        isTouchDeviceRef.current = true;
+      }}
+      onTouchMove={(e) => {
+        if (!touchStartRef.current) return;
+        const touch = e.touches[0];
+        const dx = touch.clientX - touchStartRef.current.x;
+        const dy = touch.clientY - touchStartRef.current.y;
+        if (dx * dx + dy * dy > 100) {
+          isDraggingRef.current = true;
+          setHoveredCountry(null);
+        }
+      }}
+      onTouchEnd={() => {
+        touchStartRef.current = null;
+        setTimeout(() => {
+          isDraggingRef.current = false;
+        }, 80);
+      }}
+    >
       {/* Globe */}
       <Globe
         ref={globeRef}
@@ -267,9 +300,6 @@ export function GlobeClient() {
         atmosphereColor={ACCENT_COLOR}
         atmosphereAltitude={0.2}
         animateIn={true}
-        // @ts-expect-error — clickAfterDrag exists on the underlying globe.gl
-        // instance but is missing from react-globe.gl's type definitions
-        clickAfterDrag={true}
       />
 
       {/* UI Overlay */}
