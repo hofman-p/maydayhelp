@@ -7,7 +7,12 @@ import { FallbackView } from "./fallback-view";
 import { GlobeErrorBoundary } from "./globe-error-boundary";
 
 const GlobeClient = dynamic(
-  () => import("./globe-client").then((m) => m.GlobeClient),
+  () => {
+    if (typeof self !== "undefined" && !self.GPUShaderStage) {
+      (self as any).GPUShaderStage = { VERTEX: 1, FRAGMENT: 2, COMPUTE: 4 };
+    }
+    return import("./globe-client").then((m) => m.GlobeClient);
+  },
   { ssr: false }
 );
 
