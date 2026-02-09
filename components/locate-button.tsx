@@ -35,7 +35,7 @@ export function LocateButton({ onLocated }: LocateButtonProps) {
         onClick={handleClick}
         disabled={isLocating}
         aria-label="Detect my location"
-        className="flex size-12 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/60 backdrop-blur-md transition-colors hover:border-accent/50 hover:text-accent disabled:opacity-50"
+        className="flex size-12 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white/80 shadow-lg shadow-black/30 backdrop-blur-md transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
       >
         {isLocating ? (
           <svg className="size-5 animate-spin" viewBox="0 0 24 24" fill="none">

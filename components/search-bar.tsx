@@ -107,7 +107,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
       <div className="relative">
         {/* Search icon */}
         <svg
-          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/40"
+          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/50"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -135,7 +135,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
           onFocus={() => {
             if (results.length > 0) setIsOpen(true);
           }}
-          className="h-12 w-full rounded-full border border-white/10 bg-black/60 pl-12 pr-4 text-white placeholder-white/40 backdrop-blur-md transition-colors focus:border-accent/50 focus:outline-none"
+          className="h-12 w-full rounded-full border border-white/20 bg-black/70 pl-12 pr-4 text-white shadow-lg shadow-black/30 placeholder-white/50 backdrop-blur-md transition-colors focus:border-accent focus:outline-none"
         />
       </div>
 
@@ -144,7 +144,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
           id="search-listbox"
           ref={listRef}
           role="listbox"
-          className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-white/10 bg-[#1a1a1a]/95 py-1 shadow-2xl backdrop-blur-md"
+          className="absolute z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-white/15 bg-[#1a1a1a]/95 py-1 shadow-2xl backdrop-blur-md"
         >
           {results.map((result, index) => (
             <li
