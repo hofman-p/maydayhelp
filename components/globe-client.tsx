@@ -254,12 +254,12 @@ export function GlobeClient() {
         polygonStrokeColor={getPolygonStrokeColor}
         polygonAltitude={(d) => {
           const feature = d as GeoJSON.Feature;
-          if (!feature.properties) return 0.01;
+          if (!feature.properties) return 0.005;
           const territoryIso = feature.properties._territoryIso as string | undefined;
           const iso = getIsoCode(feature.properties as Record<string, unknown>);
           const polyId = territoryIso ?? iso;
           const selectedId = selectedTerritoryIso ?? selectedCountry;
-          return polyId && polyId === selectedId ? 0.02 : 0.01;
+          return polyId && polyId === selectedId ? 0.012 : 0.005;
         }}
         polygonLabel={getPolygonLabel}
         onPolygonClick={handlePolygonClick}
