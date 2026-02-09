@@ -22,7 +22,7 @@ export function getUserLocation(): Promise<GeolocationResult> {
       (error) => {
         switch (error.code) {
           case error.PERMISSION_DENIED:
-            reject(new Error("Location permission denied."));
+            reject(new Error("Location blocked. Enable location access in your browser settings."));
             break;
           case error.POSITION_UNAVAILABLE:
             reject(new Error("Location information unavailable."));
