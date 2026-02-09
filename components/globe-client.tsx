@@ -7,6 +7,7 @@ import { getIsoCode, buildCountryList, getFeatureCentroid, explodeMultiPolygons 
 import { SearchBar } from "./search-bar";
 import { LocateButton } from "./locate-button";
 import { EmergencyDialog } from "./emergency-dialog";
+import { FallbackView } from "./fallback-view";
 import { Footer } from "./footer";
 import emergencyData from "@/data/emergency-numbers.json";
 
@@ -15,6 +16,8 @@ const ACCENT_COLOR = "#ff6b35";
 export function GlobeClient() {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const [geoJson, setGeoJson] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [geoStatus, setGeoStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [showHint, setShowHint] = useState(true);
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [selectedDisplayName, setSelectedDisplayName] = useState<string | null>(null);
   const [selectedTerritoryIso, setSelectedTerritoryIso] = useState<string | null>(null);
@@ -27,10 +30,17 @@ export function GlobeClient() {
   // Load GeoJSON
   useEffect(() => {
     fetch("/data/ne_110m_admin_0_countries.geojson")
-      .then((res) => res.json())
-      .then((json: GeoJSON.FeatureCollection) =>
-        setGeoJson(explodeMultiPolygons(json))
-      );
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch");
+        return res.json();
+      })
+      .then((json: GeoJSON.FeatureCollection) => {
+        setGeoJson(explodeMultiPolygons(json));
+        setGeoStatus("ready");
+      })
+      .catch(() => {
+        setGeoStatus("error");
+      });
   }, []);
 
   // Track window size
@@ -43,6 +53,13 @@ export function GlobeClient() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Auto-dismiss hint after 5 seconds
+  useEffect(() => {
+    if (!showHint || geoStatus !== "ready") return;
+    const timer = setTimeout(() => setShowHint(false), 5000);
+    return () => clearTimeout(timer);
+  }, [showHint, geoStatus]);
+
   // Configure globe on mount
   useEffect(() => {
     const globe = globeRef.current;
@@ -51,6 +68,13 @@ export function GlobeClient() {
     globe.controls().autoRotate = true;
     globe.controls().autoRotateSpeed = 0.4;
     globe.controls().enableZoom = true;
+
+    // Remove directional light — night texture looks better with uniform ambient
+    const currentLights = globe.lights();
+    const ambientOnly = currentLights.filter((l) => l.type === "AmbientLight");
+    if (ambientOnly.length > 0) {
+      globe.lights(ambientOnly);
+    }
 
     // Initial camera position
     globe.pointOfView({ lat: 20, lng: 0, altitude: 2.5 });
@@ -84,6 +108,7 @@ export function GlobeClient() {
       setSelectedDisplayName(displayName ?? null);
       setSelectedTerritoryIso(territoryIso ?? null);
       setIsPanelOpen(true);
+      setShowHint(false);
     },
     [geoJson]
   );
@@ -194,6 +219,8 @@ export function GlobeClient() {
     [data]
   );
 
+  if (geoStatus === "error") return <FallbackView />;
+
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-[#050505]">
       {/* Globe */}
@@ -234,6 +261,27 @@ export function GlobeClient() {
           <SearchBar countries={countries} onSelect={navigateToCountry} />
           <LocateButton onLocated={handleLocated} />
         </div>
+
+        {/* Loading spinner */}
+        {geoStatus === "loading" && (
+          <div className="flex flex-col items-center gap-3 pt-4">
+            <svg className="size-6 animate-spin text-accent" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+            <p className="text-sm text-white/30">Loading map data...</p>
+          </div>
+        )}
+
+        {/* Discoverability hint */}
+        {geoStatus === "ready" && (
+          <p
+            className="pt-3 text-center text-sm text-white/30 transition-opacity duration-700"
+            style={{ opacity: showHint ? 1 : 0 }}
+          >
+            Click any country for emergency numbers
+          </p>
+        )}
       </div>
 
       {/* Emergency Dialog */}

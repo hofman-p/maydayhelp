@@ -128,7 +128,7 @@ export function SearchBar({ countries, onSelect }: SearchBarProps) {
           aria-controls="search-listbox"
           aria-activedescendant={activeDescendant}
           aria-label="Search for a country"
-          placeholder="In which country are you?"
+          placeholder="Search country..."
           value={query}
           onChange={(e) => updateSearch(e.target.value)}
           onKeyDown={handleKeyDown}

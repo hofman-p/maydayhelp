@@ -62,7 +62,7 @@ export function LocateButton({ onLocated }: LocateButtonProps) {
       </button>
 
       {error && (
-        <div className="absolute top-full right-0 mt-2 w-56 rounded-lg border border-fire/30 bg-fire/10 p-3 text-xs text-fire backdrop-blur-md">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 rounded-lg border border-fire/30 bg-fire/10 p-3 text-xs text-fire backdrop-blur-md">
           {error}
         </div>
       )}

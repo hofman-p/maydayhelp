@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { isWebGLSupported } from "@/lib/webgl-detect";
 import { FallbackView } from "./fallback-view";
+import { GlobeErrorBoundary } from "./globe-error-boundary";
 
 const GlobeClient = dynamic(
   () => import("./globe-client").then((m) => m.GlobeClient),
@@ -26,5 +27,9 @@ export function GlobeScene() {
   if (hasWebGL === null) return null;
   if (hasWebGL === false) return <FallbackView />;
 
-  return <GlobeClient />;
+  return (
+    <GlobeErrorBoundary>
+      <GlobeClient />
+    </GlobeErrorBoundary>
+  );
 }

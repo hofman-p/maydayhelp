@@ -2,24 +2,21 @@
 
 export function Footer() {
   return (
-    <footer className="pointer-events-auto absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center p-4">
-      <div className="text-center text-xs text-white/30">
-        <p>MaydayMap - Emergency Numbers Worldwide.</p>
-        <p className="mt-1">
-          Data is provided for reference only. Always verify local emergency
-          numbers when traveling. If unsure, try 112 (international standard).
-        </p>
-        <p className="mt-1">
-          Data verified against{' '}
+    <footer className="pointer-events-auto absolute bottom-0 left-0 right-0 z-10 flex items-center justify-center p-3">
+      <div className="text-center text-[11px] leading-relaxed text-white/25">
+        <p>
+          Always verify local numbers when traveling. If unsure, try{' '}
+          <span className="font-semibold text-white/40">112</span>{' '}
+          (international standard). Data verified against{' '}
           <a
             href="https://worldpopulationreview.com/country-rankings/911-by-country"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-white/50 transition-colors"
+            className="underline transition-colors hover:text-white/50"
           >
             World Population Review
           </a>{' '}
-          and official government sources.
+          and official sources.
         </p>
         <p className="mt-1">
           Built with ❤️ and 🥖 by{' '}
@@ -27,7 +24,7 @@ export function Footer() {
             href="https://pierre-hofman.com"
             target="_blank"
             rel="noopener"
-            className="underline hover:text-white/50 transition-colors"
+            className="underline transition-colors hover:text-white/50"
           >
             Pierre Hofman
           </a>

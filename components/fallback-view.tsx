@@ -33,12 +33,15 @@ export function FallbackView() {
   );
 
   return (
-    <div className="flex h-dvh flex-col bg-[#050505]">
+    <div className="relative flex h-dvh flex-col bg-[#050505]">
       {/* Header */}
-      <div className="shrink-0 border-b border-white/5 p-4 pt-6">
-        <h1 className="mb-4 text-center text-xl font-bold text-white">
+      <div className="shrink-0 border-b border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent p-4 pt-6">
+        <h1 className="mb-1 text-center text-xl font-bold text-white">
           Mayday<span className="text-accent">Map</span>
         </h1>
+        <p className="mb-4 text-center text-sm text-white/30">
+          Emergency numbers worldwide
+        </p>
         <div className="mx-auto flex max-w-md items-center gap-3">
           <SearchBar countries={countries} onSelect={selectCountry} />
           <LocateButton onLocated={handleLocated} />
@@ -46,19 +49,21 @@ export function FallbackView() {
       </div>
 
       {/* Country list */}
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto p-4 pb-16">
         <div className="mx-auto grid max-w-2xl gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {countries.map(({ iso, name }) => (
             <button
               key={iso}
               onClick={() => selectCountry(iso)}
-              className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors ${
+              className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${
                 selectedCountry === iso
-                  ? "border-accent/50 bg-accent/10"
-                  : "border-white/5 bg-white/[0.02] hover:bg-white/5"
+                  ? "border-accent/50 bg-accent/10 shadow-[0_0_12px_rgba(255,107,53,0.1)]"
+                  : "border-white/5 bg-white/[0.02] hover:border-white/10 hover:bg-white/5 hover:shadow-md hover:shadow-black/20"
               }`}
             >
-              <span className="font-mono text-xs text-accent">{iso}</span>
+              <span className="font-mono text-xs text-accent transition-transform group-hover:scale-110">
+                {iso}
+              </span>
               <span className="text-sm text-white/80">{name}</span>
             </button>
           ))}
