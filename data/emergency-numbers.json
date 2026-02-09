@@ -39,9 +39,10 @@
   },
   "AR": {
     "country": "Argentina",
-    "police": "101",
+    "police": "911",
     "fire": "100",
-    "medical": "107"
+    "medical": "107",
+    "notes": "101 also works for police; 911 is the unified emergency number"
   },
   "AM": {
     "country": "Armenia",
@@ -226,7 +227,8 @@
     "country": "Colombia",
     "police": "123",
     "fire": "119",
-    "medical": "125"
+    "medical": "125",
+    "notes": "123 is the unified emergency number and works for all services"
   },
   "KM": {
     "country": "Comoros",
@@ -325,8 +327,9 @@
   "SV": {
     "country": "El Salvador",
     "police": "911",
-    "fire": "911",
-    "medical": "911"
+    "fire": "913",
+    "medical": "132",
+    "notes": "911 also works as a general emergency number"
   },
   "GQ": {
     "country": "Equatorial Guinea",
@@ -361,8 +364,8 @@
   },
   "FJ": {
     "country": "Fiji",
-    "police": "917",
-    "fire": "910",
+    "police": "911",
+    "fire": "911",
     "medical": "911"
   },
   "FI": {
@@ -457,8 +460,9 @@
   "HN": {
     "country": "Honduras",
     "police": "911",
-    "fire": "911",
-    "medical": "911"
+    "fire": "198",
+    "medical": "195",
+    "notes": "911 also works as a general emergency number"
   },
   "HU": {
     "country": "Hungary",
@@ -477,8 +481,8 @@
     "country": "India",
     "police": "100",
     "fire": "101",
-    "medical": "102",
-    "notes": "112 is the unified emergency number and works nationwide"
+    "medical": "108",
+    "notes": "112 is the unified emergency number and works nationwide; 102 for pregnancy-related transport"
   },
   "ID": {
     "country": "Indonesia",
@@ -514,10 +518,10 @@
   },
   "IT": {
     "country": "Italy",
-    "police": "113",
+    "police": "112",
     "fire": "115",
     "medical": "118",
-    "notes": "112 also works as EU-wide emergency number; Carabinieri: 112"
+    "notes": "112 is the unified emergency number (NUE); legacy numbers also work: Polizia 113, Carabinieri 112"
   },
   "JM": {
     "country": "Jamaica",
@@ -535,7 +539,8 @@
     "country": "Jordan",
     "police": "911",
     "fire": "911",
-    "medical": "911"
+    "medical": "911",
+    "notes": "191 also works for all emergencies"
   },
   "KZ": {
     "country": "Kazakhstan",
@@ -552,9 +557,10 @@
   },
   "KI": {
     "country": "Kiribati",
-    "police": "992",
-    "fire": "993",
-    "medical": "994"
+    "police": "999",
+    "fire": "999",
+    "medical": "999",
+    "notes": "100 also works for all emergencies"
   },
   "KP": {
     "country": "North Korea",
@@ -603,9 +609,9 @@
   },
   "LS": {
     "country": "Lesotho",
-    "police": "112",
-    "fire": "112",
-    "medical": "112"
+    "police": "123",
+    "fire": "122",
+    "medical": "121"
   },
   "LR": {
     "country": "Liberia",
@@ -637,13 +643,14 @@
     "country": "Luxembourg",
     "police": "113",
     "fire": "112",
-    "medical": "112"
+    "medical": "112",
+    "notes": "112 also works for police"
   },
   "MG": {
     "country": "Madagascar",
     "police": "117",
     "fire": "118",
-    "medical": "112"
+    "medical": "124"
   },
   "MW": {
     "country": "Malawi",
@@ -686,7 +693,7 @@
     "country": "Mauritania",
     "police": "117",
     "fire": "118",
-    "medical": "112"
+    "medical": "101"
   },
   "MU": {
     "country": "Mauritius",
@@ -749,9 +756,9 @@
   },
   "MM": {
     "country": "Myanmar",
-    "police": "199",
-    "fire": "191",
-    "medical": "192"
+    "police": "999",
+    "fire": "999",
+    "medical": "999"
   },
   "NA": {
     "country": "Namibia",
@@ -827,7 +834,7 @@
     "police": "15",
     "fire": "16",
     "medical": "115",
-    "notes": "Edhi Foundation ambulance: 115; Rescue 1122 in Punjab"
+    "notes": "Rescue 1122 in Punjab covers police, fire, and medical"
   },
   "PW": {
     "country": "Palau",
@@ -851,7 +858,8 @@
     "country": "Paraguay",
     "police": "911",
     "fire": "132",
-    "medical": "141"
+    "medical": "141",
+    "notes": "911 also works as a unified emergency number for all services"
   },
   "PE": {
     "country": "Peru",
@@ -896,7 +904,7 @@
     "police": "102",
     "fire": "101",
     "medical": "103",
-    "notes": "112 also works as a universal emergency number"
+    "notes": "112 works as a universal emergency number; from mobile dial 102/101/103"
   },
   "RW": {
     "country": "Rwanda",
@@ -924,9 +932,9 @@
   },
   "WS": {
     "country": "Samoa",
-    "police": "995",
-    "fire": "994",
-    "medical": "996"
+    "police": "911",
+    "fire": "911",
+    "medical": "911"
   },
   "SM": {
     "country": "San Marino",
@@ -952,7 +960,7 @@
     "police": "17",
     "fire": "18",
     "medical": "15",
-    "notes": "SUMA ambulance: 1515"
+    "notes": "SAMU ambulance also reachable at 1515"
   },
   "RS": {
     "country": "Serbia",
@@ -1068,14 +1076,14 @@
     "country": "Tajikistan",
     "police": "102",
     "fire": "101",
-    "medical": "103"
+    "medical": "103",
+    "notes": "112 also works as a universal emergency number"
   },
   "TZ": {
     "country": "Tanzania",
     "police": "112",
     "fire": "114",
-    "medical": "114",
-    "notes": "Police also reachable at 114"
+    "medical": "115"
   },
   "TH": {
     "country": "Thailand",
@@ -1094,19 +1102,20 @@
     "country": "Togo",
     "police": "117",
     "fire": "118",
-    "medical": "112"
+    "medical": "8200"
   },
   "TO": {
     "country": "Tonga",
-    "police": "922",
-    "fire": "928",
-    "medical": "933"
+    "police": "911",
+    "fire": "911",
+    "medical": "911"
   },
   "TT": {
     "country": "Trinidad and Tobago",
     "police": "999",
     "fire": "990",
-    "medical": "990"
+    "medical": "990",
+    "notes": "911 also works for police"
   },
   "TN": {
     "country": "Tunisia",
@@ -1125,7 +1134,8 @@
     "country": "Turkmenistan",
     "police": "02",
     "fire": "01",
-    "medical": "03"
+    "medical": "03",
+    "notes": "From mobile phones, use 102 (police), 101 (fire), 103 (ambulance)"
   },
   "TV": {
     "country": "Tuvalu",
@@ -1135,10 +1145,10 @@
   },
   "UG": {
     "country": "Uganda",
-    "police": "999",
-    "fire": "999",
-    "medical": "999",
-    "notes": "112 also works from mobile phones"
+    "police": "112",
+    "fire": "112",
+    "medical": "911",
+    "notes": "999 also works for all emergencies"
   },
   "UA": {
     "country": "Ukraine",
@@ -1170,7 +1180,8 @@
     "country": "Uruguay",
     "police": "911",
     "fire": "104",
-    "medical": "105"
+    "medical": "105",
+    "notes": "911 also works as a unified emergency number for all services"
   },
   "UZ": {
     "country": "Uzbekistan",
@@ -1181,8 +1192,8 @@
   "VU": {
     "country": "Vanuatu",
     "police": "111",
-    "fire": "112",
-    "medical": "115"
+    "fire": "113",
+    "medical": "112"
   },
   "VE": {
     "country": "Venezuela",
@@ -1198,7 +1209,7 @@
   },
   "YE": {
     "country": "Yemen",
-    "police": "199",
+    "police": "194",
     "fire": "191",
     "medical": "191",
     "notes": "Emergency services may have limited coverage due to ongoing conflict"

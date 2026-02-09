@@ -10,6 +10,18 @@ export function Footer() {
           numbers when traveling. If unsure, try 112 (international standard).
         </p>
         <p className="mt-1">
+          Data verified against{' '}
+          <a
+            href="https://worldpopulationreview.com/country-rankings/911-by-country"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-white/50 transition-colors"
+          >
+            World Population Review
+          </a>{' '}
+          and official government sources.
+        </p>
+        <p className="mt-1">
           Built with ❤️ and 🥖 by{' '}
           <a
             href="https://pierre-hofman.com"
