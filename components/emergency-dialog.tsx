@@ -62,14 +62,6 @@ export function EmergencyDialog({
             <p className="text-sm leading-relaxed text-white/60">{data.notes}</p>
           </div>
         )}
-
-        <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-xs leading-relaxed text-white/30">
-            <span className="font-semibold text-white/50">Important:</span>{" "}
-            Data is provided for reference only. Always verify local emergency
-            numbers when traveling. If unsure, try 112 (international standard).
-          </p>
-        </div>
       </DialogContent>
     </Dialog>
   );
