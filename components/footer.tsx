@@ -9,6 +9,17 @@ export function Footer() {
           Data is provided for reference only. Always verify local emergency
           numbers when traveling. If unsure, try 112 (international standard).
         </p>
+        <p className="mt-1">
+          Built with ❤️ and 🥖 by{' '}
+          <a
+            href="https://pierre-hofman.com"
+            target="_blank"
+            rel="noopener"
+            className="underline hover:text-white/50 transition-colors"
+          >
+            Pierre Hofman
+          </a>
+        </p>
       </div>
     </footer>
   );
