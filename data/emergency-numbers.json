@@ -1115,8 +1115,8 @@
     "country": "Trinidad and Tobago",
     "police": "999",
     "fire": "990",
-    "medical": "990",
-    "notes": "911 also works for police"
+    "medical": "811",
+    "notes": "Fire: 990. 911 also works for police"
   },
   "TN": {
     "country": "Tunisia",
@@ -1269,5 +1269,17 @@
     "fire": "18",
     "medical": "15",
     "notes": "French territory; 112 also works"
+  },
+  "GL": {
+    "country": "Greenland",
+    "police": "112",
+    "fire": "112",
+    "medical": "112"
+  },
+  "FK": {
+    "country": "Falkland Islands",
+    "police": "999",
+    "fire": "999",
+    "medical": "999"
   }
 }

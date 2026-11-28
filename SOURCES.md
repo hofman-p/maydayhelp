@@ -118,7 +118,7 @@ Each entry references one or more source numbers from the primary list above. Co
 | LC | Saint Lucia | [1][2] | |
 | VC | Saint Vincent and the Grenadines | [1][2] | |
 | SR | Suriname | [1][2] | |
-| TT | Trinidad and Tobago | [1][2] | |
+| TT | Trinidad and Tobago | [1][2] | Medical corrected from 990 (fire) to 811 (ambulance) — November 2026 |
 | US | United States | [1][2] | |
 | UY | Uruguay | [1][2] | |
 | VE | Venezuela | [1][2] | |
@@ -253,6 +253,8 @@ Each entry references one or more source numbers from the primary list above. Co
 | PS | Palestine | [1][2] | |
 | XK | Kosovo | [1][2] | |
 | NC | New Caledonia | [2][5] | Added February 2026; uses French emergency numbers |
+| GL | Greenland | [2] | Added November 2026; 112 for all services |
+| FK | Falkland Islands | [2] | Added November 2026; 999 for all services |
 
 ## Contributing
 
