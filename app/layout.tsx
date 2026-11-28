@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const geistSans = Geist({
@@ -14,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://maydaymap.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'MaydayMap - Emergency Numbers Worldwide',
   description:
     'Find emergency phone numbers for any country instantly. Police, fire, ambulance - one click away, wherever you are.',

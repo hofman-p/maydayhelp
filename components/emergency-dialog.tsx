@@ -26,16 +26,6 @@ export function EmergencyDialog({
   isOpen,
   onClose,
 }: EmergencyDialogProps) {
-  const [linksInteractable, setLinksInteractable] = useState(true);
-
-  useEffect(() => {
-    if (isOpen) {
-      setLinksInteractable(false);
-      const timer = setTimeout(() => setLinksInteractable(true), 300);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen]);
-
   if (!data || !isoCode) return null;
 
   return (
@@ -49,14 +39,7 @@ export function EmergencyDialog({
           <DialogDescription>Emergency Contact Numbers</DialogDescription>
         </DialogHeader>
 
-        <div
-          className="mt-4 flex flex-col gap-3"
-          style={linksInteractable ? undefined : { pointerEvents: "none" }}
-        >
-          <EmergencyNumber service="police" number={data.police} />
-          <EmergencyNumber service="fire" number={data.fire} />
-          <EmergencyNumber service="medical" number={data.medical} />
-        </div>
+        <EmergencyNumbers data={data} />
 
         {data.notes && (
           <div className="mt-4 flex gap-3 rounded-xl border border-accent/20 bg-accent/5 p-3">
@@ -78,5 +61,27 @@ export function EmergencyDialog({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+// Ignore taps for a moment after opening, so the tap that selected the
+// country on the globe can't land on a phone link. Remounts on every open.
+function EmergencyNumbers({ data }: { data: EmergencyData }) {
+  const [interactable, setInteractable] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setInteractable(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div
+      className="mt-4 flex flex-col gap-3"
+      style={interactable ? undefined : { pointerEvents: "none" }}
+    >
+      <EmergencyNumber service="police" number={data.police} />
+      <EmergencyNumber service="fire" number={data.fire} />
+      <EmergencyNumber service="medical" number={data.medical} />
+    </div>
   );
 }
