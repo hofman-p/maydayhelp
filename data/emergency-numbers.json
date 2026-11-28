@@ -1116,7 +1116,7 @@
     "police": "999",
     "fire": "990",
     "medical": "811",
-    "notes": "Fire: 990. 911 also works for police"
+    "notes": "911 also works for police; 990 is the fire and alternate ambulance line"
   },
   "TN": {
     "country": "Tunisia",
@@ -1273,8 +1273,9 @@
   "GL": {
     "country": "Greenland",
     "police": "112",
-    "fire": "112",
-    "medical": "112"
+    "fire": "113",
+    "medical": "112",
+    "notes": "112 is the general emergency number; fire brigade direct line is 113"
   },
   "FK": {
     "country": "Falkland Islands",
