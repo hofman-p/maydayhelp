@@ -19,7 +19,7 @@ This project was born from a real emergency. I was threatened in Costa Rica and 
 
 ```bash
 # Clone the repo
-git clone https://github.com/maydayhelp/maydayhelp.git
+git clone https://github.com/hofman-p/maydayhelp.git
 cd maydayhelp
 
 # Install dependencies
